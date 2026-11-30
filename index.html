@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roommate — Travel Solo. Explore Together.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+<header class="topbar"><a class="brand" href="#" onclick="go('home')"><span class="brand-mark">✦</span><span>Roommate<small>GO LOCAL. FEEL MORE.</small></span></a>
+<nav id="mainnav"><a href="#destinations" onclick="go('home')">Explore</a><a href="#how" onclick="go('home')">How it works</a><a href="#safety" onclick="go('home')">Safety</a></nav>
+<div class="nav-actions"><button class="btn ghost" onclick="openAuth('login')">Log in</button><button class="btn primary" onclick="openAuth('register')">Get started <span>↗</span></button><button class="hamb" onclick="toggleNav()">☰</button></div></header>
+<main id="view"></main>
+<footer><div class="footer-inner"><div><a class="brand" href="#" onclick="go('home')"><span class="brand-mark">✦</span><span>Roommate<small>GO LOCAL. FEEL MORE.</small></span></a><p>Discover more than places. Connect with people who make every journey matter.</p></div><div><b>Explore</b><a href="#destinations">Destinations</a><a href="#" onclick="openAuth('register')">Become a guide</a><a href="#safety">Travel safely</a></div><div><b>About</b><span>Connect with local companions</span><span>Explore destinations together</span><span>Travel with confidence</span></div><div><b>Support</b><a href="mailto:hello@roommate.demo">Contact us</a><a href="#terms">Privacy & terms</a></div></div><div class="copyright">© 2026 Roommate. Travel solo. Explore together.</div></footer>
+</div>
+<div class="modal-backdrop hidden" id="modal" onclick="if(event.target===this)closeModal()"><section class="modal" id="modal-content"></section></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
