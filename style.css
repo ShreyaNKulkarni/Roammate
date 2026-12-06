@@ -4,3 +4,8 @@
 
 /* Prominent website name on the homepage cover */
 .cover-brand{font-family:Manrope,sans-serif;font-size:clamp(36px,5vw,58px);font-weight:800;letter-spacing:-2px;line-height:1;color:var(--navy);margin:0 0 22px;text-transform:uppercase}
+
+/* Guide verification form (file inputs, consent checkbox) */
+.field input[type=file]{padding:9px;background:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:13px;color:var(--muted);line-height:1.5}
+.consent input{margin-top:3px;width:auto}

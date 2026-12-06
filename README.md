@@ -1,46 +1,56 @@
-# Roommate — College Project Starter
+# Roommate — College Project
 
 **Project:** Roommate — Solo Travel & Local Companion Booking Platform  
 **Year:** 2026
 
-## Run the website
-1. Extract the ZIP.
-2. Open the `Roommate_College_Project` folder.
-3. Double-click `index.html`, or open it with Chrome / Edge.
-4. For a local development server, open a terminal in this folder and run:
-   - `python -m http.server 5500`
-   - Visit `http://localhost:5500`
+This version has a real **Node.js + Express backend**. Accounts, trips, bookings, safety contacts, messages and guide identity verification are stored on the server (not in the browser).
 
-No package installation is required for this front-end demo.
+## Run the website
+1. Install Node.js 18 or newer from https://nodejs.org (one time).
+2. Open a terminal in the `backend` folder and run:
+   - `npm install` (first time only)
+   - `npm start`
+3. Open **http://localhost:3000** in Chrome / Edge.
+
+Shortcut: double-click `start.bat` (Windows) or run `./start.sh` (Mac/Linux). It installs the packages the first time and starts the server.
+
+The front-end files (`index.html`, `style.css`, `app.js`) are served by the same server. If you open `index.html` directly from the folder, it still works as long as the server is running on port 3000.
+
+### Admin login
+The first start creates an admin account:
+- Email: `admin@roommate.demo`
+- Password: `Admin@12345`
+
+Choose **Admin (demo)** in the “Sign in as” list. To use another admin email/password, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` before the **first** start (for example in Windows: `set ADMIN_PASSWORD=MyStrongPass1` then `npm start`).
 
 ## Included in this version
 - Responsive Roommate landing page and destination cards.
-- Traveler, local guide and demo-admin role selection.
-- Demo registration, login and logout.
-- Role-based dashboard navigation.
-- Traveler profile editor.
-- Trip planning form and local trip request storage.
+- Traveler, local guide and admin roles with real registration and login (passwords are hashed with bcrypt, sessions use signed JWT tokens).
+- Role-based dashboard navigation and server-side role checks.
+- Traveler profile editor and trip planning form saved to the database.
 - Guide discovery with destination, price, language and specialization filters.
-- Booking request workflow and guide accept/decline demo.
-- Emergency contacts (up to three), trip start/stop and SOS demonstration.
-- Messaging interface.
-- Guide verification request UI.
-- Mobile, tablet and desktop responsive layouts.
-- Generic Roommate branding in the footer, without personal or college attribution.
+- Booking request workflow and guide accept/decline.
+- Emergency contacts (up to three), trip start/stop and SOS demonstration (events are saved, no real alert is sent).
+- Messaging interface (messages saved to your account).
+- **Guide identity verification:** guides submit city, languages, experience, rate, ID type, last 4 characters of the ID number, an ID document (JPG/PNG/PDF) and a selfie. An admin reviews the documents and approves or rejects (with a reason). Only approved guides are listed with a “✓ VERIFIED GUIDE” badge and can accept requests. Rejected guides can resubmit.
+- Admin pages: user list and guide verification review.
 
-## Important: demo vs production
-This package is a functional **browser-based academic prototype**, not a deployed production service. Data is stored in the current browser using `localStorage`. It is not shared between devices or accounts, and the demo login does not provide real password authentication.
+## Backend details
+- Folder: `backend/` (`server.js` = API, `db.js` = file database).
+- Database: `backend/data/db.json` (created automatically). Uploaded ID documents: `backend/uploads/verification/` with random file names.
+- Verification files are **never** served as public files. They can only be opened by an admin through an authenticated API call, and each view is written to the audit log.
+- Uploads are checked by file signature (real JPG/PNG/PDF only) and limited to 5 MB.
+- Only the last 4 characters of the ID number are saved.
+- Login/registration and uploads are rate limited.
 
-The following are intentionally not represented as live services:
-- Real-time guide availability and verified guide identities.
-- Backend database and secure authentication.
-- Live GPS tracking and family tracking links.
-- Real email delivery, read receipts and resend retries.
-- Real SOS dispatch or emergency-service integration.
-- Production messaging, admin moderation and secure ID document storage.
-- External geocoding / maps / payment processing.
+Main API routes: `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/bootstrap`, `PUT /api/me`, `POST /api/trips`, `PUT /api/trips/:id/status`, `GET /api/guides`, `POST /api/bookings`, `PUT /api/bookings/:id/status`, `POST /api/contacts`, `DELETE /api/contacts/:id`, `POST /api/active-trip/start|stop`, `POST /api/sos`, `POST /api/messages`, `POST /api/availability`, `GET|POST /api/verification`, `GET /api/admin/users`, `GET /api/admin/verifications`, `GET /api/admin/verifications/:id/file/:kind`, `POST /api/admin/verifications/:id/review`.
 
-Do not enter real sensitive identity documents or rely on this prototype for actual travel safety. No real emergency alert is sent by the SOS demo.
+## Still a prototype (not production)
+- The JSON file database is fine for a college demo. For production use PostgreSQL / MongoDB / Supabase.
+- ID documents are stored unencrypted on the server disk. For production use a private cloud bucket with encryption and signed URLs.
+- Live GPS tracking, family tracking links, real email/SMS delivery, real SOS dispatch, real-time chat between users, maps and payments are **not** implemented. The SOS button only records a demo event.
+- No password reset or email verification yet. Use HTTPS and a strong `JWT_SECRET` / admin password when deploying anywhere public.
+- Do not upload real identity documents to a public deployment of this project.
 
 ## Recommended production architecture
 - Frontend: React + Vite or Next.js + Tailwind CSS.
